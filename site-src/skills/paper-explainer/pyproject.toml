@@ -1,0 +1,13 @@
+[project]
+name = "paper-explainer"
+version = "0.1.0"
+description = "Scripts for building and verifying static paper-explainer sites. Invoke via `uv --project ~/.agents/skills/paper-explainer run python scripts/<name>.py`, or reuse the use-uv sandbox which already has playwright and numpy."
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.49",
+    "numpy>=2.0",
+]
+
+[tool.uv]
+# This is a dependency environment, not an installable package.
+package = false

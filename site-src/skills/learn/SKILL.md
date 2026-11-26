@@ -167,3 +167,4 @@ These come from the GEPA paper and apply to every optimization run:
 - `references/feedback-ground-truth.md` — User feedback as reward signal
 - `references/instance-schema.md` — Test instance format spec
 - `references/integration-brainstorm.md` — Architecture: MemoHarness × crow-cli × crow-ade
+- `references/crow-execute-bench.md` — Dataset pipeline: instance mining, R1–R7 rubric, compaction-pair mining from crow.db generations, packing/loss-weighting findings, rollout+fork-repair loop
