@@ -264,7 +264,15 @@ main, .foot { position: relative; z-index: 100; }
 .install .prompt { color: var(--text-mute); user-select: none; }
 .install-rows { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; }
 .install-rows .install { margin-bottom: 0; max-width: 100%; }
-.install.agent code { min-width: 0; overflow-wrap: anywhere; }
+.install.agent { width: 100%; max-width: 640px; }
+.install.agent code {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 65%, transparent 98%);
+  mask-image: linear-gradient(to right, #000 65%, transparent 98%);
+}
 .install.agent .copy { flex-shrink: 0; white-space: nowrap; }
 .copy {
   background: transparent;
