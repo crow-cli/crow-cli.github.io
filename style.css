@@ -263,6 +263,10 @@ main, .foot { position: relative; z-index: 100; }
   margin-bottom: 1rem;
 }
 .install .prompt { color: var(--text-mute); user-select: none; }
+.install-rows { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; }
+.install-rows .install { margin-bottom: 0; max-width: 100%; }
+.install.agent code { min-width: 0; overflow-wrap: anywhere; }
+.install.agent .copy { flex-shrink: 0; white-space: nowrap; }
 .copy {
   background: transparent;
   border: 1px solid var(--line);

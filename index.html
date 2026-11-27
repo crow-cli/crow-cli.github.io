@@ -129,13 +129,20 @@
   <section id="install" class="snap-section">
     <div class="kicker">Install</div>
     <h2>Install <code>crow-cli</code> and Crow ADE</h2>
-    <div class="install" role="group" aria-label="Install Crow ADE">
-      <code><span class="prompt">$</span> curl -fsSL crow-ai.dev/install.sh | bash</code>
-      <button class="copy" type="button" data-copy="curl -fsSL crow-ai.dev/install.sh | bash" aria-label="Copy install command">Copy</button>
+    <div class="install-rows">
+      <div class="install" role="group" aria-label="Install Crow ADE">
+        <code><span class="prompt">$</span> curl -fsSL crow-ai.dev/install.sh | bash</code>
+        <button class="copy" type="button" data-copy="curl -fsSL crow-ai.dev/install.sh | bash" aria-label="Copy install command">Copy</button>
+      </div>
+      <div class="install agent" role="group" aria-label="Copy setup instructions for a coding agent">
+        <code>Fetch https://crow-ai.dev/agent-setup.md and follow the instructions to install and set up crow-cli on this machine.</code>
+        <button class="copy" type="button" data-copy="Fetch https://crow-ai.dev/agent-setup.md and follow the instructions to install and set up crow-cli on this machine." aria-label="Copy setup instructions for a coding agent">Copy for agent</button>
+      </div>
     </div>
 
     <p class="install-sub">
-      Paste into a terminal to install the agent and the crow IDE. Bring your own API keys.
+      Paste into a terminal to install the agent and the crow IDE — or hand the
+      instructions to a coding agent. Bring your own API keys.
     </p>
   </section>
 

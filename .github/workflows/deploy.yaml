@@ -40,6 +40,7 @@ jobs:
           cp main.js _site/
           cp task-loop-viz.js _site/
           cp install.sh _site/
+          cp agent-setup.md _site/
           cp icon.ico _site/
           cp crow-icon-white.ico _site/
           cp crow-icon-white.svg _site/
