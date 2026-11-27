@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crow ADE — multi-agent editor with shared memory</title>
-<meta name="description" content="crow-cli is a stateful ACP-native coding agent with shared memory. Runs in any ACP client — free and open source.">
+<title>Crow ADE — A fleet of coding agents, not a chatbot</title>
+<meta name="description" content="crow-cli is an open-source, ACP-native coding agent built for multi-agent delegation, long-running background sprints, and shared SQL memory.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crow ADE">
-<meta property="og:title" content="Crow ADE — Agent Development Environment">
-<meta property="og:description" content="Multiple agents. Shared memory. Runs in any ACP client. One install line.">
+<meta property="og:title" content="Crow ADE — A fleet, not a chatbot">
+<meta property="og:description" content="Subagents, mailboxes, bounded continuation loops, and scheduled wakes over a shared SQL store.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
@@ -25,13 +25,14 @@
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
   <div class="menu-links" id="site-menu-links" hidden>
-    <a class="nav-link" href="#cli"><code>crow-cli</code></a>
-    <a class="nav-link" href="#what">Client</a>
+    <a class="nav-link" href="#fleet">Fleet</a>
+    <a class="nav-link" href="#store">Shared Store</a>
+    <a class="nav-link" href="#kernel">Builtin Tools</a>
+    <a class="nav-link" href="#clients">Clients</a>
     <a class="nav-link" href="#install">Install</a>
-    <a class="nav-link" href="#observability">Observability</a>
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link" href="/docs/">Docs</a>
-    <a class="nav-link" href="https://github.com/crow-cli" target="_blank" rel="noopener">GitHub</a>
+    <a class="nav-link" href="https://github.com/crow-cli/crow-cli" target="_blank" rel="noopener">GitHub</a>
   </div>
 </nav>
 
@@ -41,88 +42,110 @@
     <img class="main-logo" src="crow-logo.svg" alt="Crow ADE">
   </section>
 
-    <section id="cli" class="snap-section">
-    <div class="kicker">Agent</div>
-    <h2><code>crow-cli</code></h2>
+  <section id="fleet" class="snap-section">
+    <div class="kicker">Orchestration</div>
+    <h2>A fleet, not a chatbot</h2>
     <p>
-      <code>crow-cli</code> is a stateful, ACP-native coding agent: a streaming ReAct
-      loop that reads and edits code, runs shells, searches the web, and sees images.
-      Every session persists in a shared SQL database &mdash; SQLite by default,
-      PostgreSQL optional &mdash; that every agent can query. Agents recall past work,
-      read each other's sessions, and delegate through that store. No bespoke
-      agent-to-agent protocol: a shared database and a read query.
+      <code>crow-cli</code> is an ACP-native coding agent designed to run unattended
+      sprints and coordinate across multiple sessions. In v2, a prompt acknowledges
+      immediately and runs the turn in the background, streaming running/idle states,
+      tool calls, and stop reasons over <code>session/update</code> notifications.
+      A scheduled wake is indistinguishable from a user prompt.
     </p>
-    <h3>What we didn't build</h3>
     <table class="neg-table">
       <tbody>
         <tr>
-          <td class="neg-item">Permissions</td>
-          <td class="neg-why">The agent runs with the same system access you do. You trust it or you don't run it.</td>
+          <td class="neg-item">Subagents &amp; mailboxes</td>
+          <td class="neg-why"><code>task</code>, <code>task_read</code>, <code>task_send</code>, and <code>task_cancel</code> spawn and manage child agents. Completions land in the owner's SQL mailbox, and you can attach to any subagent session to read its thoughts live.</td>
         </tr>
         <tr>
-          <td class="neg-item">New protocol</td>
-          <td class="neg-why">crow-cli speaks ACP, the Agent Client Protocol. No new data model for agent-client interaction.</td>
+          <td class="neg-item">Continuation sprints</td>
+          <td class="neg-why"><code>goal_start</code> arms a loop that keeps an agent working across turns until it calls <code>goal_done</code> or <code>goal_blocked</code> (or <code>goal_reset</code>). <code>max_turns</code> and <code>max_tokens</code> ceilings bound unattended spend.</td>
         </tr>
         <tr>
-          <td class="neg-item">Offline agent</td>
-          <td class="neg-why">Agents run with <code>web_search</code> and <code>web_fetch</code> in crow's default tool supply, and are prompted to use them.</td>
+          <td class="neg-item">Scheduled wakes</td>
+          <td class="neg-why"><code>crow-cli timers</code> fires timed wakes over Redis pub/sub while the SQLite or PostgreSQL mailbox rows remain the source of truth.</td>
         </tr>
         <tr>
-          <td class="neg-item">Builtin tools</td>
-          <td class="neg-why">The agent ships no builtin tools. The client passes it MCP servers at <code>session/new</code>; crow's clients pass crow's.</td>
+          <td class="neg-item">Blocking model calls</td>
+          <td class="neg-why"><code>rlm</code> delegates a focused subtask to another configured model and returns the result inline.</td>
         </tr>
       </tbody>
     </table>
-    <h3>Skills</h3>
+  </section>
+
+  <section id="store" class="snap-section">
+    <div class="kicker">Shared Memory</div>
+    <h2>Coordinated through SQL</h2>
     <p>
-      The public skill catalog is reusable, versioned markdown workflows that agents
-      fetch and install on demand. Browse it at
-      <a class="inline" href="/docs/skills/">crow-ai.dev/docs/skills</a> or read the
-      machine-readable index at <a class="inline" href="/llms.txt"><code>/llms.txt</code></a>.
-      An agent with an empty skill directory is prompted to pull what the task needs.
-      Got a workflow worth sharing?
-      <a class="inline" href="https://github.com/crow-cli/crow-cli.github.io" target="_blank" rel="noopener">Open a PR</a>.
+      Every agent in the fleet writes to one database: <code>~/.agents/crow/crow.db</code>
+      on SQLite by default, or PostgreSQL when sharing across machines. There is no
+      bespoke agent-to-agent network protocol. Agents recall past conversations, read
+      each other's sessions, and search every message via BM25 full-text queries.
+    </p>
+    <p>
+      Sessions receive memorable coolname IDs such as
+      <code>taupe-squirrel-of-splendid-potency</code>. Any session can be resumed,
+      queried from the CLI (<code>list-sessions</code>, <code>inspect</code>,
+      <code>query-memory</code>, <code>query-session</code>), or forked without copying
+      history. Images sit beside the database as content-addressed files (or in
+      S3/RustFS) and hydrate to base64 only when sent to a model.
     </p>
   </section>
 
+  <section id="kernel" class="snap-section">
+    <div class="kicker">Builtin Tools</div>
+    <h2>A persistent IPython kernel</h2>
+    <p>
+      <code>crow-cli</code> ships builtin tools. In v2 (<code>crow-cli mcp2</code>),
+      the single MCP-wired tool is <code>execute</code>: a persistent IPython kernel
+      that stays alive for the whole session. Imports, variables, open handles, and
+      the working directory carry from cell to cell.
+    </p>
+    <p>
+      Inside that kernel, crow's builtin subtools are ambient async Python facades bound
+      by a prelude: <code>fs</code>, <code>write</code>, and <code>edit</code> for file
+      operations and diffs; <code>proc</code> for processes and detached job logs;
+      <code>web</code> for SearXNG search, markdown fetching, and headless browser runs;
+      <code>sg</code> for ast-grep AST search and rewrites; <code>vision</code> for
+      images; and <code>memory</code> for read-only SQL over the shared store.
+      <code>help(tool)</code> works on every function, and <code>reload()</code> re-binds
+      the facades in place without losing kernel state.
+    </p>
+    <p>
+      Clients can merge or override MCP servers at <code>session/new</code>, or pass
+      <code>--no-default-tool</code> to build a single-purpose conductor with only the
+      client's tools. Reusable markdown workflows live in the public skill catalog at
+      <a class="inline" href="/docs/skills/">crow-ai.dev/docs/skills</a>
+      (<a class="inline" href="/llms.txt"><code>/llms.txt</code></a>) and are fetched
+      by agents on demand.
+    </p>
+  </section>
 
-  <section id="what" class="snap-section">
-    <div class="kicker">Client</div>
-    <h2>Client</h2>
+  <section id="clients" class="snap-section">
+    <div class="kicker">Clients &amp; Observability</div>
+    <h2>Watch the fleet think in real time</h2>
     <p>
       <code>crow-cli</code> speaks the
       <a class="inline" href="https://agentclientprotocol.com" target="_blank" rel="noopener">Agent Client Protocol</a>
-      — LSP for agents. That means it runs in
-      <a class="inline" href="https://agentclientprotocol.com/get-started/clients" target="_blank" rel="noopener">any ACP client</a>,
-      so bring whichever editor you already live in.
+      and runs in any ACP client. Our first-party clients live in the
+      <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener">crow</a>
+      repository: the <strong>crow IDE</strong> (a from-source VS Code build with the
+      chat extension and Jupyter stack bundled in, run via <code>crow</code> on desktop
+      or <code>crow serve-web</code> in a browser), the <code>crow agent</code> Rust
+      ratatui TUI, and <code>crow-cli run</code>. See the
+      <a class="inline" href="/docs/clients/">client guide</a>.
     </p>
     <p>
-      Our first-party clients live in the
-      <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener">crow repo</a>:
-      the <strong>crow IDE</strong> (a from-source VS Code build with the chat extension
-      built in), <code>crow-agent</code> (a terminal client), and a browser server via
-      <code>crow serve-web</code>. Each client spawns and manages its own agent process
-      automatically. See the <a class="inline" href="/docs/clients/">client guide</a>.
+      Each IDE window or TUI session spawns and stops its own <code>crow-cli acp2</code>
+      agent automatically. Every tool call, Python cell, and thought renders live in the
+      chat panel so you can inspect or cancel in-progress work at any moment.
     </p>
-    <table class="neg-table">
-      <tbody>
-        <tr>
-          <td class="neg-item">Transparent</td>
-          <td class="neg-why">The IDE renders every tool call, thought, and decision live.</td>
-        </tr>
-        <tr>
-          <td class="neg-item">Cancellable</td>
-          <td class="neg-why">Stop in-progress agent work at any point and redirect the session.</td>
-        </tr>
-      </tbody>
-    </table>
   </section>
-
-
 
   <section id="install" class="snap-section">
     <div class="kicker">Install</div>
-    <h2>Install <code>crow-cli</code> and Crow ADE</h2>
+    <h2>Install <code>crow-cli</code> and Crow</h2>
     <div class="install-rows">
       <div class="install" role="group" aria-label="Install Crow ADE">
         <code><span class="prompt">$</span> curl -fsSL crow-ai.dev/install.sh | bash</code>
@@ -133,56 +156,40 @@
         <button class="copy" type="button" data-copy="Fetch https://crow-ai.dev/agent-setup.md and follow the instructions to install and set up crow-cli on this machine." aria-label="Copy setup instructions for a coding agent">Copy for agent</button>
       </div>
     </div>
-
     <p class="install-sub">
-      Installs uv and <code>crow-cli</code>. Then <code>crow-cli init</code>;
-      <code>crow-cli install crow</code> adds the IDE and TUI. Or hand the instructions
-      to a coding agent. Bring your own API keys.
-    </p>
-  </section>
-
-  <section id="observability" class="snap-section">
-    <div class="kicker">Observability</div>
-    <h2>UI is telemetry</h2>
-    <p>
-      Every action renders live in the chat panel. Watch the agent think, decide, and
-      act. Course-correct in real time.
+      Or install from PyPI with <code>uv tool install crow-cli --python 3.13</code>.
+      Run <code>crow-cli init</code> to configure your providers, models, and
+      <code>~/.agents/crow/compose.yaml</code> (SearXNG, plus optional PostgreSQL and
+      RustFS), then <code>crow-cli install crow</code> on Linux to build the IDE and TUI.
     </p>
   </section>
 
   <section id="about" class="snap-section">
     <div class="kicker">About</div>
-    <h2>Thomas Wood</h2>
+    <h2>Open source, MIT licensed</h2>
     <p>
-       I'm CTO at
-      <a class="inline" href="https://phytomech.com" target="_blank" rel="noopener">Phytomech</a>. 
-      I write about what I'm building at
-      <a class="inline" href="https://advanced-eschatonics.com" target="_blank" rel="noopener">advanced-eschatonics.com</a>.
+      Bring your own API keys for OpenRouter, OpenAI, or local <code>llama.cpp</code>
+      and vLLM servers. The agent runs with your user account's permissions &mdash; no
+      permission prompts, no subscription, no lock-in.
     </p>
     <p>
-      Crow and crow-cli are free and open source. I built them after getting
-      rug-pulled by subscription agents one too many times. This is what I use now.
-      Bring your own keys, bring your own models, and own the infrastructure.
-      Fork it. Rebrand it. MIT licensed.
-    </p>
-    <p>
-      Huge thanks to
-      <a class="inline" href="https://jetbrains.com" target="_blank" rel="noopener">JetBrains</a>
-      and the authors of
-      <a class="inline" href="https://agentclientprotocol.com" target="_blank" rel="noopener">ACP</a>,
-      to
-      <a class="inline" href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">Microsoft</a>
-      and
-      <a class="inline" href="https://github.com/VSCodium/vscodium" target="_blank" rel="noopener">VSCodium</a>
-      for the editor the IDE is built from, and to
-      <a class="inline" href="https://github.com/assistant-ui/assistant-ui" target="_blank" rel="noopener">assistant-ui</a>
-      for the chat.
+      Built by Thomas Wood, CTO at
+      <a class="inline" href="https://phytomech.com" target="_blank" rel="noopener">Phytomech</a>
+      (<a class="inline" href="https://advanced-eschatonics.com" target="_blank" rel="noopener">advanced-eschatonics.com</a>),
+      after getting rug-pulled by subscription agents. Fork and rebrand
+      <a class="inline" href="https://github.com/crow-cli/crow-cli" target="_blank" rel="noopener"><code>crow-cli</code></a>
+      and <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener"><code>crow</code></a>
+      under the MIT license. Thanks to
+      <a class="inline" href="https://zed.dev" target="_blank" rel="noopener">Zed</a>
+      and <a class="inline" href="https://jetbrains.com" target="_blank" rel="noopener">JetBrains</a>,
+      the teams behind <a class="inline" href="https://agentclientprotocol.com" target="_blank" rel="noopener">ACP</a>,
+      and to <a class="inline" href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">Microsoft</a>,
+      <a class="inline" href="https://github.com/VSCodium/vscodium" target="_blank" rel="noopener">VSCodium</a>,
+      and <a class="inline" href="https://github.com/assistant-ui/assistant-ui" target="_blank" rel="noopener">assistant-ui</a>.
     </p>
   </section>
 
 </main>
-
-
 
 <script src="main.js" defer></script>
 </body>
