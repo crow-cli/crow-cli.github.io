@@ -72,8 +72,8 @@ crow-cli install crow
 
 Builds the crow IDE (a from-source VS Code `.deb`) and the `crow-agent` TUI.
 Linux-only, and the first build is long; it needs node, bun, cargo, fakeroot and
-dpkg-dev, and checks for them before starting. Afterwards: `crow` (desktop IDE),
-`crow serve-web` (the same IDE in a browser), `crow agent` (TUI). Each client
-starts its own agent — there is no daemon to run.
+dpkg-dev, and checks for them before starting. Afterwards, run `crow` (desktop IDE),
+`crow serve-web` (the same IDE in a browser), or `crow agent` (TUI). Each client
+spawns and manages its own agent process automatically.
 
 Full docs: <https://crow-ai.dev/docs/installation/>

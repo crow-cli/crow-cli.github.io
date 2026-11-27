@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crow ADE — multi-agent editor with shared memory and orchestration</title>
-<meta name="description" content="crow-cli is a stateful ACP-native coding agent with shared memory and orchestration. Runs in any ACP client — free and open source.">
+<title>Crow ADE — multi-agent editor with shared memory</title>
+<meta name="description" content="crow-cli is a stateful ACP-native coding agent with shared memory. Runs in any ACP client — free and open source.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crow ADE">
 <meta property="og:title" content="Crow ADE — Agent Development Environment">
-<meta property="og:description" content="Multiple agents. Shared memory. Client-side orchestration. One install line.">
+<meta property="og:description" content="Multiple agents. Shared memory. Runs in any ACP client. One install line.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
@@ -28,7 +28,6 @@
     <a class="nav-link" href="#cli"><code>crow-cli</code></a>
     <a class="nav-link" href="#what">Client</a>
     <a class="nav-link" href="#install">Install</a>
-    <a class="nav-link" href="#orchestration">Orchestration</a>
     <a class="nav-link" href="#observability">Observability</a>
     <a class="nav-link" href="#about">About</a>
     <a class="nav-link" href="/docs/">Docs</a>
@@ -48,42 +47,41 @@
     <p>
       <code>crow-cli</code> is a stateful, ACP-native coding agent: a streaming ReAct
       loop that reads and edits code, runs shells, searches the web, and sees images.
-      Every session persists in a SQL database readable by the whole fleet. Through
-      that store, agents recall past work, read each other's sessions, and delegate
-      tasks. No bespoke agent-to-agent protocol &mdash; just a shared database and a
-      read query.
+      Every session persists in a shared SQL database &mdash; SQLite by default,
+      PostgreSQL optional &mdash; that every agent can query. Agents recall past work,
+      read each other's sessions, and delegate through that store. No bespoke
+      agent-to-agent protocol: a shared database and a read query.
     </p>
     <h3>What we didn't build</h3>
     <table class="neg-table">
       <tbody>
         <tr>
           <td class="neg-item">Permissions</td>
-          <td class="neg-why">The agent has the same access you do. You trust it or you don't run it.</td>
+          <td class="neg-why">The agent runs with the same system access you do. You trust it or you don't run it.</td>
         </tr>
         <tr>
           <td class="neg-item">New protocol</td>
-          <td class="neg-why">We use ACP. No new data model for agent-client interaction.</td>
+          <td class="neg-why">crow-cli speaks ACP, the Agent Client Protocol. No new data model for agent-client interaction.</td>
         </tr>
         <tr>
           <td class="neg-item">Offline agent</td>
-          <td class="neg-why">Every agent gets <code>web_search</code> and <code>web_fetch</code>, and is prompted to use them liberally.</td>
+          <td class="neg-why">Agents run with <code>web_search</code> and <code>web_fetch</code> in crow's default tool supply, and are prompted to use them.</td>
         </tr>
         <tr>
           <td class="neg-item">Builtin tools</td>
-          <td class="neg-why">The agent ships with no built-in tools. The client passes it MCP servers at <code>session/new</code>; crow's clients pass crow's.</td>
+          <td class="neg-why">The agent ships no builtin tools. The client passes it MCP servers at <code>session/new</code>; crow's clients pass crow's.</td>
         </tr>
       </tbody>
     </table>
     <h3>Skills</h3>
     <p>
-      We ship a public skill catalog — reusable, versioned workflows that every agent can
+      The public skill catalog is reusable, versioned markdown workflows that agents
       fetch and install on demand. Browse it at
-      <a class="inline" href="/docs/skills/">crow-ai.dev/docs/skills</a> or start from the
-      machine-readable index at <a class="inline" href="/llms.txt"><code>/llms.txt</code></a>;
-      an agent with an empty skill directory is prompted to pull exactly what the task needs.
+      <a class="inline" href="/docs/skills/">crow-ai.dev/docs/skills</a> or read the
+      machine-readable index at <a class="inline" href="/llms.txt"><code>/llms.txt</code></a>.
+      An agent with an empty skill directory is prompted to pull what the task needs.
       Got a workflow worth sharing?
-      <a class="inline" href="https://github.com/crow-cli/crow-cli.github.io" target="_blank" rel="noopener">Open a PR</a>
-      to add to them today.
+      <a class="inline" href="https://github.com/crow-cli/crow-cli.github.io" target="_blank" rel="noopener">Open a PR</a>.
     </p>
   </section>
 
@@ -102,23 +100,19 @@
       Our first-party clients live in the
       <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener">crow repo</a>:
       the <strong>crow IDE</strong> (a from-source VS Code build with the chat extension
-      built in), <code>crow-agent</code> (a terminal client), and a browser server. Each
-      one starts its own agent — there is no daemon to start first. See the
-      <a class="inline" href="/docs/clients/">client guide</a>.
+      built in), <code>crow-agent</code> (a terminal client), and a browser server via
+      <code>crow serve-web</code>. Each client spawns and manages its own agent process
+      automatically. See the <a class="inline" href="/docs/clients/">client guide</a>.
     </p>
     <table class="neg-table">
       <tbody>
         <tr>
           <td class="neg-item">Transparent</td>
-          <td class="neg-why">Every agent works in the open. Tool calls, thinking, and decisions are all rendered live in the editor.</td>
+          <td class="neg-why">The IDE renders every tool call, thought, and decision live.</td>
         </tr>
         <tr>
           <td class="neg-item">Cancellable</td>
-          <td class="neg-why">Fine-grained supervision and control through cancellation.</td>
-        </tr>
-        <tr>
-          <td class="neg-item">Orchestration</td>
-          <td class="neg-why">Agents manage their own task loops, delegate to other agents, and control both their own and others' exit conditions.</td>
+          <td class="neg-why">Stop in-progress agent work at any point and redirect the session.</td>
         </tr>
       </tbody>
     </table>
@@ -141,22 +135,10 @@
     </div>
 
     <p class="install-sub">
-      Paste into a terminal to install the agent and the crow IDE — or hand the
-      instructions to a coding agent. Bring your own API keys.
+      Installs uv and <code>crow-cli</code>. Then <code>crow-cli init</code>;
+      <code>crow-cli install crow</code> adds the IDE and TUI. Or hand the instructions
+      to a coding agent. Bring your own API keys.
     </p>
-  </section>
-
-  <section id="orchestration" class="snap-section">
-    <div class="kicker">Orchestration</div>
-    <h2>Loop Engineering</h2>
-    <p>
-      Crow's orchestration tools let agents run their own loops and hand work to other
-      agents, delegating into the future so a <code>crow-cli</code> agent can operate
-      indefinitely. <code>goal_start</code> arms a continuation loop. The
-      <code>task</code> tool spawns a worker whose session you can attach to. Timers
-      fire scheduled wakes.
-    </p>
-    <div id="task-loop-viz"></div>
   </section>
 
   <section id="observability" class="snap-section">
@@ -203,6 +185,5 @@
 
 
 <script src="main.js" defer></script>
-<script src="task-loop-viz.js" defer></script>
 </body>
 </html>

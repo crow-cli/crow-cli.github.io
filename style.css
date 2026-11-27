@@ -173,7 +173,6 @@ main, .foot { position: relative; z-index: 100; }
 }
 .tool-list li:hover { border-left-color: var(--accent); }
 .install-sub { color: var(--text-mute); font-size: 0.92rem; }
-#task-loop-viz { margin: 1.5rem 0; }
 
 /* what we didn't build table */
 .neg-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }

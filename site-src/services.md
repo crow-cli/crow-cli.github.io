@@ -1,9 +1,8 @@
 # Services
 
 crow's backing services run as Docker containers from a compose file that
-`crow-cli init` writes into `~/.agents/crow`. There is no bespoke daemon supervisor
-anymore — `docker compose` is the supervisor, and it works identically on any
-machine with Docker.
+`crow-cli init` writes into `~/.agents/crow`. `docker compose` is the supervisor,
+and it works identically on any machine with Docker.
 
 ```bash
 cd ~/.agents/crow && docker compose up -d

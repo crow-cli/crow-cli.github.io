@@ -83,7 +83,7 @@ forces the pipeline). See [Clients](clients.md) for what you get and how to run 
 
 ## Run it
 
-Every client starts its own agent — there is no daemon to start first:
+Launch any client directly; each one spawns its own agent process:
 
 ```bash
 crow                        # the desktop IDE
@@ -116,7 +116,8 @@ way — declare the agent and the tool supply it gets at `session/new`. See
 curl -fsSL crow-ai.dev/install.sh | bash
 ```
 
-installs uv, the packaged `crow-cli`, and the crow IDE in one go. It works; the
+installs uv if it is missing, then `crow-cli` from PyPI. Run `crow-cli init`
+afterwards; `crow-cli install crow` builds the IDE and TUI if you want them. The
 steps above are the same thing done by hand, which you want if you mean to build
 the clients or keep the monorepo around (it is the docs, the skills, and the memory
 tooling).

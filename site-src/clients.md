@@ -1,10 +1,10 @@
 # Clients
 
-One agent, several front doors. Every one of them is an ACP client, and every
-first-party client starts its own agent — there is no daemon to start first.
-`crow-cli run` and `crow-agent` spawn one over stdio (the top `agent_servers`
-entry, or `--agent`); the IDE, desktop and browser alike, spawns an `acp2 --http`
-daemon per window and stops it when the window closes.
+One agent, several front doors. Every first-party client is an ACP client that
+spawns and manages its own agent process. `crow-cli run` and `crow-agent` spawn the
+agent over stdio (using the top `agent_servers` entry, or `--agent`). The IDE, on
+both desktop and `crow serve-web`, spawns a `crow-cli acp2 --http` process per
+window and stops it when the window closes.
 
 | Client | What it is | The agent | Run it |
 |--------|-----------|-----------|--------|
@@ -29,11 +29,10 @@ rather than by asking nicely in a prompt.
 
 ## crow-agent — the terminal client
 
-A ratatui ACP client in the `crow` repo's `crates/crow-client`. It spawns the agent
-itself (`--agent`, default `crow-cli acp2`) so there is nothing to start first, and
-it is a real terminal citizen: markdown rendering, syntax-highlighted diffs,
-drag-to-select copy, tool calls that expand in place, `!` for a shell line and `/`
-for commands.
+A ratatui ACP client in the `crow` repo's `crates/crow-client`. It spawns the agent over stdio
+(`--agent`, default `crow-cli acp2`) and acts as a native terminal citizen: markdown
+rendering, syntax-highlighted diffs, drag-to-select copy, tool calls that expand in
+place, `!` for a shell line, and `/` for commands.
 
 ```bash
 cd ~/.agents/crow/src/crow                    # the clients repo; crow-cli init clones it
@@ -65,7 +64,7 @@ kernel picker with no marketplace install.
 crow-cli install crow   # builds the .deb, installs it with dpkg, builds the TUI
 ```
 
-Open whichever front door you want — each starts its own agent:
+Launch the client you want; each command spawns its own agent process:
 
 ```bash
 crow                    # the desktop IDE
