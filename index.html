@@ -46,7 +46,12 @@
     <div class="kicker">Agent</div>
     <h2><code>crow-cli</code></h2>
     <p>
-      <code>crow-cli</code> is a stateful ACP-native coding agent. 
+      <code>crow-cli</code> is a stateful, ACP-native coding agent: a streaming ReAct
+      loop that reads and edits code, runs shells, searches the web, and sees images.
+      Every session persists in a SQL database readable by the whole fleet. Through
+      that store, agents recall past work, read each other's sessions, and delegate
+      tasks. No bespoke agent-to-agent protocol &mdash; just a shared database and a
+      read query.
     </p>
     <h3>What we didn't build</h3>
     <table class="neg-table">
@@ -61,7 +66,11 @@
         </tr>
         <tr>
           <td class="neg-item">Offline agent</td>
-          <td class="neg-why">Every agent has <code>web_search</code> and <code>web_fetch</code> and is prompted to use them liberally.</td>
+          <td class="neg-why">Every agent gets <code>web_search</code> and <code>web_fetch</code>, and is prompted to use them liberally.</td>
+        </tr>
+        <tr>
+          <td class="neg-item">Builtin tools</td>
+          <td class="neg-why">The agent ships with no built-in tools. The client passes it MCP servers at <code>session/new</code>; crow's clients pass crow's.</td>
         </tr>
       </tbody>
     </table>
@@ -90,12 +99,13 @@
       so bring whichever editor you already live in.
     </p>
     <p>
-      Our preferred client is our fork of
-      <a class="inline" href="https://github.com/odellus/zed" target="_blank" rel="noopener">Zed</a>
-      (<a class="inline" href="/docs/zed/">setup guide</a>).
-      To be abundantly clear: <strong>we have no affiliation with Zed Industries</strong>.
-      Zed is an independent open-source editor, and our fork is just one of many ACP
-      clients on the market — we borrowed their editor and wired our agent into it.
+      Our first-party clients live in the
+      <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener">crow repo</a>:
+      the <strong>crow IDE</strong> (a from-source VS Code build with the chat extension
+      built in), <code>crow-agent</code> (a terminal client), and a browser server. The
+      IDE and browser connect to a single running agent; the TUI and
+      <code>crow-cli run</code> spawn their own. See the
+      <a class="inline" href="/docs/clients/">client guide</a>.
     </p>
     <table class="neg-table">
       <tbody>
@@ -109,7 +119,7 @@
         </tr>
         <tr>
           <td class="neg-item">Orchestration</td>
-          <td class="neg-why">Conditional loop engineering. Agents manage their own task loops, delegate to other agents, and control exit conditions — theirs and others'.</td>
+          <td class="neg-why">Agents manage their own task loops, delegate to other agents, and control both their own and others' exit conditions.</td>
         </tr>
       </tbody>
     </table>
@@ -126,7 +136,7 @@
     </div>
 
     <p class="install-sub">
-      Copy and paste into a terminal to install our ACP agent and client.
+      Paste into a terminal to install the agent and the crow IDE. Bring your own API keys.
     </p>
   </section>
 
@@ -134,7 +144,11 @@
     <div class="kicker">Orchestration</div>
     <h2>Loop Engineering</h2>
     <p>
-      Crow's orchestration tools allow agents to manage their own loops as well as to create task lists for other agents — delegating work to the future so our <code>crow-cli</code> agents can operate indefinitely.
+      Crow's orchestration tools let agents run their own loops and hand work to other
+      agents, delegating into the future so a <code>crow-cli</code> agent can operate
+      indefinitely. <code>goal_start</code> arms a continuation loop. The
+      <code>task</code> tool spawns a worker whose session you can attach to. Timers
+      fire scheduled wakes.
     </p>
     <div id="task-loop-viz"></div>
   </section>
@@ -143,7 +157,8 @@
     <div class="kicker">Observability</div>
     <h2>UI is telemetry</h2>
     <p>
-      Every action of the agent is rendered live in the chat panel. You watch the agent think, decide, and act, letting you course-correct in real time.
+      Every action renders live in the chat panel. Watch the agent think, decide, and
+      act. Course-correct in real time.
     </p>
   </section>
 
@@ -157,21 +172,23 @@
       <a class="inline" href="https://advanced-eschatonics.com" target="_blank" rel="noopener">advanced-eschatonics.com</a>.
     </p>
     <p>
-      Crow and crow-cli are free and open source. I built them because I got rug
-      pulled by multiple subscription based agents in the span of a year. This is what
-      I use now. Bring your own keys, bring your own models, own the infrastructure. Fork it. Rebrand it. MIT licensed.
+      Crow and crow-cli are free and open source. I built them after getting
+      rug-pulled by subscription agents one too many times. This is what I use now.
+      Bring your own keys, bring your own models, and own the infrastructure.
+      Fork it. Rebrand it. MIT licensed.
     </p>
     <p>
       Huge thanks to
-      <a class="inline" href="https://zed.dev" target="_blank" rel="noopener">Zed</a>
-      and
       <a class="inline" href="https://jetbrains.com" target="_blank" rel="noopener">JetBrains</a>
-      for
+      and the authors of
       <a class="inline" href="https://agentclientprotocol.com" target="_blank" rel="noopener">ACP</a>,
-      <a class="inline" href="https://github.com/Sidenai" target="_blank" rel="noopener">SidenAI</a>
-      for Sidex, and
-      <a class="inline" href="https://github.com/All-Hands-AI/OpenHands" target="_blank" rel="noopener">OpenHands</a>
-      for the system prompt.
+      to
+      <a class="inline" href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">Microsoft</a>
+      and
+      <a class="inline" href="https://github.com/VSCodium/vscodium" target="_blank" rel="noopener">VSCodium</a>
+      for the editor the IDE is built from, and to
+      <a class="inline" href="https://github.com/assistant-ui/assistant-ui" target="_blank" rel="noopener">assistant-ui</a>
+      for the chat.
     </p>
   </section>
 

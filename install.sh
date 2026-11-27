@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Crow ADE — one-line installer for Linux.
-# Installs uv, then crow-cli, then Crow ADE desktop (SideX .deb).
+# Installs uv, then crow-cli, then the crow IDE (a from-source VS Code .deb).
 set -euo pipefail
 
 BOLD='\033[1m'
@@ -59,7 +59,7 @@ if uv tool list 2>/dev/null | grep -q '^crow-cli'; then
   uv tool install --reinstall crow-cli || ok "Already up to date"
 else
   info "Installing crow-cli..."
-  uv tool install crow-cli --python 3.14
+  uv tool install crow-cli --python 3.13
   ok "crow-cli installed"
 fi
 
@@ -74,20 +74,23 @@ command -v crow-cli &>/dev/null || {
   fi
 }
 
-# ── Step 3: Crow ADE desktop ─────────────────────────────────────────────────
+# ── Step 3: crow IDE ─────────────────────────────────────────────────────────
 
-header "Step 3/3: Crow ADE desktop (SideX)"
+header "Step 3/3: crow IDE"
 
-info "This will download and install the .deb package."
-info "You may be prompted for your sudo password."
+info "Builds the IDE from source (a rebranded VS Code) and installs the .deb."
+info "First build takes a while and needs the usual build deps (node, bun, cargo,"
+info "fakeroot, dpkg-dev). You may be prompted for your sudo password."
 echo ""
 
-crow-cli install desktop
+crow-cli install crow
 
 # ── Done ─────────────────────────────────────────────────────────────────────
 
 header "Done!"
 
-printf "  ${DIM}Launch Crow ADE from your applications menu,${RESET}\n"
-printf "  ${DIM}or run ${CYAN}crow${RESET}${DIM} from a terminal.${RESET}\n\n"
-printf "  ${DIM}Bring your own API keys. Set them in the editor's settings.${RESET}\n\n"
+printf "  ${DIM}Next:${RESET}\n"
+printf "  ${CYAN}  crow-cli init${RESET}${DIM}          # provider, model, keys, services${RESET}\n"
+printf "  ${CYAN}  crow-cli acp2 --http${RESET}${DIM}   # leave the agent running in a terminal${RESET}\n"
+printf "  ${CYAN}  crow${RESET}${DIM}                   # the IDE (or: crow serve-web, crow agent)${RESET}\n\n"
+printf "  ${DIM}Bring your own API keys. crow-cli init walks you through them.${RESET}\n\n"

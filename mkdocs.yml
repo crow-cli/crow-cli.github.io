@@ -50,7 +50,7 @@ nav:
   - Getting Started:
       - Installation: installation.md
       - Configuration: configuration.md
-      - Zed: zed.md
+      - Clients: clients.md
   - Guides:
       - The CLI: cli.md
       - Services: services.md

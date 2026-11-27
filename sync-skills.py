@@ -113,9 +113,10 @@ def main() -> None:
     llms = [
         "# crow-cli",
         "",
-        "> crow-cli is a stateful ACP-native coding agent. Agents share a",
-        "> persistent memory database, load workflow skills at runtime, and are",
-        "> never offline: every agent has web_search and web_fetch.",
+        "> crow-cli is a stateful ACP-native coding agent. Every session persists in a",
+        "> shared SQL store that agents read and delegate through; the client owns the",
+        "> tool supply; agents load workflow skills at runtime and are never offline",
+        "> (every agent has web_search and web_fetch).",
         "",
         "## Skills",
         "",
