@@ -1,34 +1,25 @@
 # Clients
 
-One agent, several front doors. Every one of them is an ACP client; they differ in
-where the pixels come from — and in who starts the agent.
-
-Two shapes, and only two:
-
-- **Diallers** — the IDE's chat panel and the browser client. They spawn nothing.
-  In another terminal, run a single instance of the agent and leave it running:
-
-  ```bash
-  crow-cli acp2 --http        # one server for every client on this machine
-  ```
-
-- **Spawners** — `crow-cli run` and `crow-agent`. They start their own agent over
-  stdio (the top `agent_servers` entry, or `--agent`), so they need no server.
+One agent, several front doors. Every one of them is an ACP client, and every
+first-party client starts its own agent — there is no daemon to start first.
+`crow-cli run` and `crow-agent` spawn one over stdio (the top `agent_servers`
+entry, or `--agent`); the IDE, desktop and browser alike, spawns an `acp2 --http`
+daemon per window and stops it when the window closes.
 
 | Client | What it is | The agent | Run it |
 |--------|-----------|-----------|--------|
 | `crow-cli run` | the reference client: one-shot, REPL, JSONL, session forks | spawns its own over stdio | `crow-cli run "…"` |
 | `crow-agent` | Rust ratatui TUI (`crates/crow-client` in the `crow` repo) | spawns its own over stdio | `crow-agent` |
-| crow IDE | VS Code built from source, with the crow chat extension bundled as a built-in — desktop app and browser server | dials `crowAcp.endpoint`, default `ws://127.0.0.1:2771/acp` | `crow` |
+| crow IDE | VS Code built from source, with the crow chat extension bundled as a built-in — desktop app and browser server | spawns its own per window (`crowAcp.backend: spawn`, the default) | `crow` |
 | any ACP client | any other editor, over stdio or WebSocket | the client spawns the command you give it | `crow-cli acp` / `acp2` |
 
 ## The args, exactly
 
 `acp --http` serves protocol v1 on **2769**; `acp2 --http` serves v2 on **2771**;
-`--host` (default `127.0.0.1`) and `--port` move either. One v2 instance is enough
-for every dialler — the IDE panel's `crowAcp.endpoint` defaults to
-`ws://127.0.0.1:2771/acp`. A client that only speaks v1 needs `crow-cli acp --http`
-instead, on 2769.
+`--host` (default `127.0.0.1`) and `--port` move either. The IDE's spawned daemon
+starts at 2771 and cycles upward until a port is free, so windows never collide.
+Running `--http` by hand is for external clients that want a long-lived agent; a
+client that only speaks v1 needs `crow-cli acp --http` instead, on 2769.
 
 `acp2 --no-default-tool` starts an agent with no tools of its own: config.yaml's
 `mcpServers` are not merged into a session, so the session's tools are exactly the
@@ -74,26 +65,32 @@ kernel picker with no marketplace install.
 crow-cli install crow   # builds the .deb, installs it with dpkg, builds the TUI
 ```
 
-The IDE is a dialler — it does not start the agent. In another terminal, run a
-single instance and leave it running:
-
-```bash
-crow-cli acp2 --http    # ws://127.0.0.1:2771/acp, which crowAcp.endpoint already points at
-```
-
-Then open whichever front door you want:
+Open whichever front door you want — each starts its own agent:
 
 ```bash
 crow                    # the desktop IDE
 crow serve-web          # the same IDE in a browser, through the IDE's own CLI
-crow agent              # the crow-agent TUI — the one front door that spawns its own agent
+crow agent              # the crow-agent TUI
 ```
 
-The chat panel is a webview that dials the agent directly and spawns nothing:
-`crowAcp.endpoint` (default `ws://127.0.0.1:2771/acp`), `crowAcp.protocol` (`1`, `2`
-or `auto`), `crowAcp.cwd`, and `crowAcp.mcpConfig` — the tool supply it hands over at
-`session/new`, by default `crow-cli mcp2`. Nothing listening at that endpoint,
-nothing to chat with.
+The chat extension starts the agent for you: with `crowAcp.backend` at its default
+`spawn`, each window gets its own `crow-cli acp2 --http` daemon, stopped when the
+window closes. The chat webview connects through the extension's local proxy, so
+this works the same over `serve-web` on a LAN. The knobs:
+
+- `crowAcp.cliCommand` — argv that runs crow-cli, e.g.
+  `["uv", "--project", "/path/to/crow-cli", "run", "crow-cli"]` for a source checkout
+- `crowAcp.model` — model for the spawned daemon (empty = the configured default)
+- `crowAcp.port` — first port tried (default 2771; cycles upward if busy)
+- `crowAcp.cwd` — agent working directory (empty = the workspace folder)
+- `crowAcp.protocol` — ACP version (default `2`)
+- `crowAcp.mcpConfig` — the tool supply handed over at `session/new`, by default
+  `crow-cli mcp2`
+
+To share one long-lived agent instead, run `crow-cli acp2 --http` yourself and set
+`crowAcp.backend` to `external`, with `crowAcp.endpoint` pointing at it (default
+`ws://127.0.0.1:2771/acp`). The extension then proxies that daemon rather than
+spawning one.
 
 `serve-web` starts the `reh-web` server that ships beside the IDE (`/usr/share/crow/web`,
 or `$CROW_WEB_DIR`): crow publishes no release tarballs, so there is nothing to

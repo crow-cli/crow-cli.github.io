@@ -45,8 +45,9 @@ Two repos hold the whole thing:
   client hands it at `session/new` is exactly the tools that session gets.
   `crow-cli mcp` serves the flat v1 tool set; `crow-cli mcp2` serves the v2
   execute-kernel.
-- **`crow-cli acp` / `acp2`** is the agent. Editors speak ACP to it over stdio, or
-  dial one running instance with `acp2 --http`.
+- **`crow-cli acp` / `acp2`** is the agent. Clients spawn it over stdio; the crow
+  IDE spawns an `acp2 --http` daemon per window. `--http` by hand is for external
+  clients that want a long-lived agent.
 - **`crow-cli run`** is the reference client — one-shot prompts, a REPL, and the
   delegation mechanism between agents.
 - **Skills** are directories in `~/.agents/skills` with a `SKILL.md`. The system

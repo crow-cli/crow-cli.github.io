@@ -106,9 +106,10 @@ stdio; they serve sessions, tools, and streaming updates. `acp` is protocol v1;
 session's tools are exactly the ones its client sent in `session/new` — a generic
 agent by construction rather than by prompt.
 
-You rarely run these by hand — your editor does. The exception is `acp2 --http`,
-the one instance you leave running for the IDE and browser to dial. See
-[Clients](clients.md).
+You rarely run these by hand — your client does. The crow IDE spawns its own
+`acp2 --http` per window. Running `--http` yourself is for external clients that
+want a long-lived agent; the IDE can proxy one too (`crowAcp.backend: external`).
+See [Clients](clients.md).
 
 ## `mcp` / `mcp2` — the tool supply
 

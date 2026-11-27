@@ -102,9 +102,8 @@
       Our first-party clients live in the
       <a class="inline" href="https://github.com/crow-cli/crow" target="_blank" rel="noopener">crow repo</a>:
       the <strong>crow IDE</strong> (a from-source VS Code build with the chat extension
-      built in), <code>crow-agent</code> (a terminal client), and a browser server. The
-      IDE and browser connect to a single running agent; the TUI and
-      <code>crow-cli run</code> spawn their own. See the
+      built in), <code>crow-agent</code> (a terminal client), and a browser server. Each
+      one starts its own agent — there is no daemon to start first. See the
       <a class="inline" href="/docs/clients/">client guide</a>.
     </p>
     <table class="neg-table">

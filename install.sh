@@ -91,6 +91,5 @@ header "Done!"
 
 printf "  ${DIM}Next:${RESET}\n"
 printf "  ${CYAN}  crow-cli init${RESET}${DIM}          # provider, model, keys, services${RESET}\n"
-printf "  ${CYAN}  crow-cli acp2 --http${RESET}${DIM}   # leave the agent running in a terminal${RESET}\n"
 printf "  ${CYAN}  crow${RESET}${DIM}                   # the IDE (or: crow serve-web, crow agent)${RESET}\n\n"
 printf "  ${DIM}Bring your own API keys. crow-cli init walks you through them.${RESET}\n\n"

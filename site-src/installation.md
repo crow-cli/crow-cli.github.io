@@ -83,19 +83,12 @@ forces the pipeline). See [Clients](clients.md) for what you get and how to run 
 
 ## Run it
 
-The IDE and browser are *diallers* — they do not start the agent. Leave one instance
-running in a terminal:
-
-```bash
-crow-cli acp2 --http        # ws://127.0.0.1:2771/acp
-```
-
-Then open whichever front door you want:
+Every client starts its own agent — there is no daemon to start first:
 
 ```bash
 crow                        # the desktop IDE
 crow serve-web              # the same IDE in a browser (prints a tokenised URL)
-crow agent                  # the crow-agent TUI — spawns its own agent
+crow agent                  # the crow-agent TUI
 ```
 
 ## Point any ACP client at it
