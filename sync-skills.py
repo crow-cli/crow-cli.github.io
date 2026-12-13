@@ -23,7 +23,7 @@ SKILLS_DIR = Path.home() / ".agents" / "skills"
 OUT_DIR = REPO / "site-src" / "skills"
 
 EXCLUDE_DIRS = {".venv", "__pycache__", "node_modules", ".git"}
-EXCLUDE_FILES = {"uv.lock"}
+EXCLUDE_FILES = {"uv.lock", ".env"}
 SITE_URL = "https://crow-ai.dev"
 NAV_SENTINEL = "  # -- skills-nav: generated below by sync-skills.py, do not hand-edit --"
 

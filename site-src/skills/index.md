@@ -6,6 +6,7 @@ you can read them here or fetch them raw:
 
 | skill | raw | files |
 | --- | --- | --- |
+| [atproto](atproto/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/atproto/SKILL.md) | [.env.example](https://crow-ai.dev/skills/atproto/.env.example), [.gitignore](https://crow-ai.dev/skills/atproto/.gitignore), [scripts/atproto.py](https://crow-ai.dev/skills/atproto/scripts/atproto.py) |
 | [create-subtool](create-subtool/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/create-subtool/SKILL.md) | — |
 | [crow-cli](crow-cli/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/crow-cli/SKILL.md) | — |
 | [hf-cli](hf-cli/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/hf-cli/SKILL.md) | [.hf-skill-manifest.json](https://crow-ai.dev/skills/hf-cli/.hf-skill-manifest.json) |
@@ -25,6 +26,10 @@ you can read them here or fetch them raw:
 | [upstream-merge](upstream-merge/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/upstream-merge/SKILL.md) | [references/protected-files.md](https://crow-ai.dev/skills/upstream-merge/references/protected-files.md) |
 | [use-uv](use-uv/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/use-uv/SKILL.md) | [pyproject.toml](https://crow-ai.dev/skills/use-uv/pyproject.toml) |
 | [video-frames](video-frames/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/video-frames/SKILL.md) | — |
+
+## atproto
+
+Read (and optionally write) the user's AT Protocol / Bluesky account. Use when the user says "atproto", "bluesky", "bsky", "my posts", "my PDS", "search my posts/atproto", "check my feed", or wants prior ideas/links recovered from social posts. Identity (DID + PDS URL) lives in a local .env — see .env.example. Posts are an external memory of project ideas — search them before claiming an idea is new.
 
 ## create-subtool
 
