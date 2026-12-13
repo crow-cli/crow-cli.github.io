@@ -73,7 +73,5 @@ nav:
       - skill-creation: skills/skill-creation/SKILL.md
       - so100-robot-control: skills/so100-robot-control/SKILL.md
       - so100-sim2real: skills/so100-sim2real/SKILL.md
-      - textual-to-ratatui: skills/textual-to-ratatui/SKILL.md
-      - upstream-merge: skills/upstream-merge/SKILL.md
       - use-uv: skills/use-uv/SKILL.md
       - video-frames: skills/video-frames/SKILL.md

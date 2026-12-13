@@ -22,8 +22,6 @@ you can read them here or fetch them raw:
 | [skill-creation](skill-creation/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/skill-creation/SKILL.md) | — |
 | [so100-robot-control](so100-robot-control/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/so100-robot-control/SKILL.md) | [references/camera-backsolve.md](https://crow-ai.dev/skills/so100-robot-control/references/camera-backsolve.md) |
 | [so100-sim2real](so100-sim2real/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/so100-sim2real/SKILL.md) | [references/calibration.md](https://crow-ai.dev/skills/so100-sim2real/references/calibration.md), [references/training.md](https://crow-ai.dev/skills/so100-sim2real/references/training.md) |
-| [textual-to-ratatui](textual-to-ratatui/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/textual-to-ratatui/SKILL.md) | [references/gotchas.md](https://crow-ai.dev/skills/textual-to-ratatui/references/gotchas.md), [references/mapping.md](https://crow-ai.dev/skills/textual-to-ratatui/references/mapping.md) |
-| [upstream-merge](upstream-merge/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/upstream-merge/SKILL.md) | [references/protected-files.md](https://crow-ai.dev/skills/upstream-merge/references/protected-files.md) |
 | [use-uv](use-uv/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/use-uv/SKILL.md) | [pyproject.toml](https://crow-ai.dev/skills/use-uv/pyproject.toml) |
 | [video-frames](video-frames/SKILL.md) | [SKILL.md](https://crow-ai.dev/skills/video-frames/SKILL.md) | — |
 
@@ -90,14 +88,6 @@ Control the SO100 follower arm for sim2real (ManiSkill/LeRobot) — return-to-ho
 ## so100-sim2real
 
 End-to-end autonomous sim2real for the SO100 arm (ManiSkill SO100GraspCube-v1 + LeRobot) — calibrate the sim camera to the real camera using the arm as a calibration rig, train RGB PPO policies yourself in simulation, transfer zero-shot to the real arm, then diagnose and repair the residual gap in reality. Use when asked to learn/train a policy in sim and deploy it on the real SO100, to do sim2real transfer, to align the sim camera to the real camera automatically, or to debug why a sim policy fails on the real arm. Trigger keywords - sim2real, so100, train policy in simulation, transfer to real, zero-shot, camera calibration, arm-rig, silhouette IoU, grasp cube, localization vs actuation, repair policy, eval_real_probe, train_ppo_rgb.
-
-## textual-to-ratatui
-
-Convert Textual (Python) TUI widgets/screens — crow_cli.tui, toad — into fast Rust ratatui modules, feature by feature. Use when the task is "port this widget", "textual to ratatui", "convert crow_cli.tui to crow-term", "ratatui equivalent of a Textual widget", building a crow-term feature from the Python TUI branch, or when a Textual concept (reactive var, Message pump, BINDINGS, OptionList, TextArea, anchor) needs a ratatui design. Covers the paradigm shift (retained reactive → immediate mode), the state/render/input split that makes ports testable, and the verified ratatui 0.30 / pulldown-cmark API landmines.
-
-## upstream-merge
-
-Tactically merge upstream zed-industries/zed changes into the crow fork without losing crow's character. Use when the user says "merge upstream", "pull from zed", "sync with upstream", "rebase crow", "bring in upstream changes", or "what did upstream do". Fetches upstream, triages incoming commits by which protected crow area they touch, merges per-category, and runs the gate (build + rebrand-integrity scan + crow characterization tests) so no merge can silently revert crow -> zed. Strategy doc: ~/.agents/notes/dev/crow-upstream-merge-strategy.md
 
 ## use-uv
 
