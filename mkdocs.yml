@@ -57,6 +57,7 @@ nav:
   # -- skills-nav: generated below by sync-skills.py, do not hand-edit --
   - Skills:
       - Catalog: skills/index.md
+      - atproto: skills/atproto/SKILL.md
       - create-subtool: skills/create-subtool/SKILL.md
       - crow-cli: skills/crow-cli/SKILL.md
       - hf-cli: skills/hf-cli/SKILL.md
